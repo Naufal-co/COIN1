@@ -1,0 +1,6 @@
+{
+  "name": "Coinku — Edisi Natal",
+  "description": "Aplikasi pencatat keuangan pribadi Coinku dengan tema Natal Midnight Evergreen & Holiday Gold.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

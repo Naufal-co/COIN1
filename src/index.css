@@ -1,0 +1,340 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Fraunces", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Light Mode (Default): Putih Salju · Hijau Pinus · Biru Es */
+    --bg-canvas: #f4f9fc;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #edf5fa;
+    --bg-surface-muted: #e3eef5;
+    --border-hairline: rgba(16, 72, 88, 0.1);
+    --border-strong: rgba(16, 72, 88, 0.18);
+
+    --text-primary: #0e2a2f;
+    --text-secondary: #34565e;
+    --text-muted: #5c7d86;
+
+    /* Accent Default: Pinus & Biru (Pine Green primary + Glacier Blue secondary) */
+    --accent-primary: #0e6b4f;
+    --accent-primary-hover: #0a5740;
+    --accent-primary-soft: rgba(14, 107, 79, 0.11);
+    --accent-primary-fg: #ffffff;
+
+    --accent-secondary: #1b72a8;
+    --accent-secondary-bright: #2e8dc7;
+    --accent-secondary-soft: rgba(27, 114, 168, 0.11);
+
+    /* Semantic aliases */
+    --accent-gold: var(--accent-secondary);
+    --accent-gold-bright: var(--accent-secondary-bright);
+    --accent-gold-soft: var(--accent-secondary-soft);
+
+    --income: #0e7a56;
+    --income-soft: rgba(14, 122, 86, 0.11);
+    --expense: #1e6291;
+    --expense-soft: rgba(30, 98, 145, 0.11);
+    --warning-bg: #eaf4fb;
+    --warning-border: rgba(27, 114, 168, 0.28);
+    --warning-text: #124c73;
+
+    --bulb-core: #dc2626;
+    --bulb-alt: #158f4f;
+  }
+
+  .dark {
+    /* Dark Mode: Malam Arktik (Deep Glacial Navy-Pine · Emerald · Ice Blue) */
+    --bg-canvas: #071922;
+    --bg-surface: #0d2531;
+    --bg-surface-elevated: #123140;
+    --bg-surface-muted: #183e4f;
+    --border-hairline: rgba(140, 212, 240, 0.14);
+    --border-strong: rgba(140, 212, 240, 0.26);
+
+    --text-primary: #f1f8fc;
+    --text-secondary: #b9d7e4;
+    --text-muted: #82a7b8;
+
+    --accent-primary: #22a078;
+    --accent-primary-hover: #2cb488;
+    --accent-primary-soft: rgba(34, 160, 120, 0.18);
+    --accent-primary-fg: #041914;
+
+    --accent-secondary: #5cb8eb;
+    --accent-secondary-bright: #8ad0f5;
+    --accent-secondary-soft: rgba(92, 184, 235, 0.16);
+
+    --accent-gold: var(--accent-secondary);
+    --accent-gold-bright: var(--accent-secondary-bright);
+    --accent-gold-soft: var(--accent-secondary-soft);
+
+    --income: #54d9a6;
+    --income-soft: rgba(84, 217, 166, 0.16);
+    --expense: #7ac4f2;
+    --expense-soft: rgba(92, 184, 235, 0.16);
+    --warning-bg: rgba(30, 100, 145, 0.26);
+    --warning-border: rgba(122, 196, 242, 0.34);
+    --warning-text: #d4efff;
+
+    --bulb-core: #ff5a52;
+    --bulb-alt: #4ade80;
+  }
+
+  /* Accent Variant: Es Kristal (Blue dominant + Mint Pine) */
+  [data-accent="es"] {
+    --bg-canvas: #f2f7fc;
+    --accent-primary: #1769aa;
+    --accent-primary-hover: #12568d;
+    --accent-primary-soft: rgba(23, 105, 170, 0.12);
+    --accent-primary-fg: #ffffff;
+    --accent-secondary: #0f7a5a;
+    --accent-secondary-bright: #189670;
+    --accent-secondary-soft: rgba(15, 122, 90, 0.12);
+  }
+  .dark[data-accent="es"] {
+    --bg-canvas: #061524;
+    --bg-surface: #0b2238;
+    --bg-surface-elevated: #112d49;
+    --bg-surface-muted: #173a5c;
+    --accent-primary: #59b4f0;
+    --accent-primary-hover: #76c4f5;
+    --accent-primary-soft: rgba(89, 180, 240, 0.2);
+    --accent-primary-fg: #051829;
+    --accent-secondary: #53d9a8;
+    --accent-secondary-bright: #7ee6bf;
+    --accent-secondary-soft: rgba(83, 217, 168, 0.16);
+  }
+
+  /* Accent Variant: Hijau Cemara (Pine Emerald dominant + Crisp Sky) */
+  [data-accent="cemara"] {
+    --bg-canvas: #f3faf7;
+    --accent-primary: #0b5d42;
+    --accent-primary-hover: #084a34;
+    --accent-primary-soft: rgba(11, 93, 66, 0.12);
+    --accent-primary-fg: #ffffff;
+    --accent-secondary: #1d70a6;
+    --accent-secondary-bright: #2f8ac4;
+    --accent-secondary-soft: rgba(29, 112, 166, 0.11);
+  }
+  .dark[data-accent="cemara"] {
+    --bg-canvas: #061a16;
+    --bg-surface: #0b2923;
+    --bg-surface-elevated: #11352e;
+    --bg-surface-muted: #17443b;
+    --accent-primary: #45cf99;
+    --accent-primary-hover: #63dcaa;
+    --accent-primary-soft: rgba(69, 207, 153, 0.2);
+    --accent-primary-fg: #041b14;
+    --accent-secondary: #68bded;
+    --accent-secondary-bright: #90d2f6;
+    --accent-secondary-soft: rgba(104, 189, 237, 0.16);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Festive white-green-blue striped progress bar */
+.festive-progress-fill {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--accent-primary),
+    var(--accent-primary) 10px,
+    var(--accent-secondary-bright) 10px,
+    var(--accent-secondary-bright) 18px
+  );
+}
+
+/* Subtle dot-grid winter backdrop */
+.winter-ambient-bg {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(27, 114, 168, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(14, 107, 79, 0.09), transparent 38%),
+    radial-gradient(circle at 50% 95%, rgba(27, 114, 168, 0.06), transparent 40%);
+}
+.dark .winter-ambient-bg {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(92, 184, 235, 0.11), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(34, 160, 120, 0.11), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(92, 184, 235, 0.08), transparent 42%);
+}
+
+/* Interactive 3D Card Flip */
+.card-flip-scene {
+  perspective: 1400px;
+}
+
+.card-flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Fairy light twinkle */
+@keyframes fairyTwinkle {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+.fairy-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fairyTwinkle 2.8s ease-in-out infinite;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fairy-bulb-delay-1 {
+  animation-delay: 0.65s;
+}
+.fairy-bulb-delay-2 {
+  animation-delay: 1.3s;
+}
+.fairy-bulb-delay-3 {
+  animation-delay: 1.95s;
+}
+
+/* Snowfall animation */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -14px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--flake-opacity, 0.6);
+  }
+  88% {
+    opacity: var(--flake-opacity, 0.6);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 22px), 105vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: -16px;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: snowfall var(--flake-duration, 14s) linear var(--flake-delay, 0s) infinite;
+}
+
+/* Celebratory interactive snow/mint burst */
+@keyframes burstFly {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.1) rotate(var(--br));
+    opacity: 0;
+  }
+}
+
+.burst-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 60;
+  will-change: transform, opacity;
+  animation: burstFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Slide-up sheet */
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .fairy-bulb,
+  .burst-particle,
+  .animate-sheet-up {
+    animation: none !important;
+  }
+  .card-flip-inner {
+    transition: none !important;
+  }
+}
+
+/* Clean scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(27, 114, 168, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 107, 79, 0.38);
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
